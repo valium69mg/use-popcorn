@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: ./usepopcorn-backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - redis
+    environment:
+      REDIS_HOST: redis
+    env_file:
+      - ./usepopcorn-backend/.env
+
+  frontend:
+    build: ./usepopcorn-frontend
+    ports:
+      - "5173:5173"  
+    depends_on:
+      - backend
+    env_file:
+      - ./usepopcorn-frontend/.env
+    environment:
+      VITE_BACKEND_HOST: backend:3000
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
