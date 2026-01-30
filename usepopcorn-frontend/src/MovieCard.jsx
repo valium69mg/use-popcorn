@@ -16,7 +16,7 @@ function parseToWatched(movie, userRating) {
 }
 
 
-export default function MovieCard({ selectedId, watched, setWatched }) {
+export default function MovieCard({ selectedId, watched, setWatched, addToList }) {
   const [movie, setMovie] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -143,6 +143,7 @@ return (
                 }
               });
             }}
+            onClick={(() => addToList(watchedMovie, userRating))}
           />
       </div>
     </div>
